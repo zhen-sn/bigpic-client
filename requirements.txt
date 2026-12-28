@@ -1,0 +1,5 @@
+PySide6-Essentials>=6.5
+pyvips>=3.0
+pyvips-binary>=8.15
+numpy>=1.24
+requests>=2.31
