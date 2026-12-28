@@ -40,8 +40,18 @@ jobs:
           if-no-files-found: error
 
   macos:
-    name: macOS x86_64
-    runs-on: macos-13
+    name: macOS ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # macOS 14 = Apple Silicon（arm64）
+          - os: macos-14
+            arch: arm64
+          # macOS 13 = Intel（x86_64）
+          - os: macos-13
+            arch: x86_64
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -60,12 +70,12 @@ jobs:
 
       - name: Make zip
         run: |
-          ditto -c -k --sequesterRsrc --keepParent dist/BigpicClient.app BigpicClient-macos-x86_64.zip
+          ditto -c -k --sequesterRsrc --keepParent dist/BigpicClient.app BigpicClient-macos-${{ matrix.arch }}.zip
 
       - uses: actions/upload-artifact@v4
         with:
-          name: BigpicClient-macos-x86_64
-          path: BigpicClient-macos-x86_64.zip
+          name: BigpicClient-macos-${{ matrix.arch }}
+          path: BigpicClient-macos-${{ matrix.arch }}.zip
           if-no-files-found: error
 
   release:

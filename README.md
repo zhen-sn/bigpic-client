@@ -83,14 +83,15 @@ macOS（产物为 `dist/BigpicClient.app`）：
 
 构建矩阵：
 
-| 任务 | Runner | 产物 |
-| --- | --- | --- |
-| Windows x64 | `windows-latest` | `BigpicClient-windows-x64.zip` |
-| macOS x86_64 | `macos-13` | `BigpicClient-macos-x86_64.zip` |
+| 任务 | Runner | 平台 | 产物 |
+| --- | --- | --- | --- |
+| Windows x64 | `windows-latest` | Windows 10/11 x64 | `BigpicClient-windows-x64.zip` |
+| macOS arm64 | `macos-14`（Apple Silicon） | macOS 11+（M 系列芯片） | `BigpicClient-macos-arm64.zip` |
+| macOS x86_64 | `macos-13`（Intel） | macOS 10.15+（Intel / M 系列经 Rosetta） | `BigpicClient-macos-x86_64.zip` |
 
 普通构建结束后，产物可在该次运行页面的 **Artifacts** 下载；推送 `v*` 标签时会额外创建一个 GitHub Release 并附上全部产物。
 
-> macOS 当前由 `macos-13`（Intel）构建，x86_64 版本在 Apple Silicon 上通过 Rosetta 可以正常运行。仓库所在账号暂不支持 `macos-14` / `macos-latest`（arm64）镜像，因此未生成原生 arm64 包；如需原生 arm64，在 M 系列芯片的 Mac 上执行 `./build_macos.sh` 即可打出 arm64 版。
+> arm64 的 macOS 运行器只对公开仓库开放，因此本仓库需保持 Public，CI 才能产出 Apple Silicon 原生包。
 
 ## 分发注意事项
 
